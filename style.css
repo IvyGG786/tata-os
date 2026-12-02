@@ -1,0 +1,263 @@
+
+/* =========================================
+   TATA.OS - Scan for a Smile
+   Design & Benutzeroberfläche
+   ========================================= */
+
+/* Globale Farben und Designvariablen */
+:root {
+    --background: #08090c;
+    --silver: #dce1e8;
+    --accent: #ff5268;
+    --muted: #8b919d;
+    --card: #14171e;
+}
+
+/* Einheitliche Größenberechnung */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Hintergrund der Website */
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: radial-gradient(
+        ellipse at top,
+        #202530 0%,
+        #08090c 65%
+    );
+    color: var(--silver);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+}
+
+/* Hauptcontainer */
+.container {
+    width: 100%;
+    max-width: 450px;
+    text-align: center;
+    animation: fadeIn 1.2s ease;
+}
+
+/* Technischer Systemstatus */
+.system-status {
+    font-family: monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #7ed6a5;
+    margin-bottom: 30px;
+}
+
+/* Unser TATA.OS-Logo */
+.logo {
+    width: 155px;
+    height: 155px;
+    object-fit: contain;
+    border-radius: 50%;
+    margin-bottom: 25px;
+    animation: heartbeat 4s infinite;
+    filter: drop-shadow(0 0 18px #ff526822);
+}
+
+/* Persönliche Begrüßung */
+h1 {
+    font-size: 30px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+/* Untertitel */
+.subtitle {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 30px;
+}
+
+/* Karte für persönliche Nachrichten */
+.message-card {
+    position: relative;
+    background: linear-gradient(
+        145deg,
+        #1c2028,
+        #101217
+    );
+    border: 1px solid #ffffff20;
+    border-radius: 22px;
+    padding: 28px 22px;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+    box-shadow: 0 10px 40px #00000055;
+    margin-bottom: 25px;
+}
+
+/* Nummer der aktuellen Nachricht */
+#message-number {
+    font-family: monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--accent);
+}
+
+/* Persönlicher Nachrichtentext */
+#message {
+    font-size: 20px;
+    line-height: 1.7;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+}
+
+/* Button für eine neue Nachricht */
+button {
+    width: 100%;
+    padding: 17px;
+    border: 1px solid #ffffff35;
+    border-radius: 14px;
+    background: linear-gradient(
+        135deg,
+        #303640,
+        #171a20
+    );
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Effekt beim Berühren des Buttons */
+button:active {
+    transform: scale(0.97);
+    border-color: var(--accent);
+}
+
+/* Tastaturbedienung */
+button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+/* Persönliche Signatur */
+footer {
+    margin-top: 35px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 2;
+}
+
+footer p:last-child {
+    color: #b0b6c0;
+    font-family: monospace;
+    font-size: 10px;
+}
+
+/* Sanftes Einblenden der Website */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Dezenter Herzschlag des Logos */
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.04);
+    }
+}
+
+/* Animation für neue Nachrichten */
+.message-animation {
+    animation: fadeIn 0.6s ease;
+}
+
+/* Anpassung für kleinere Smartphones */
+@media (max-width: 380px) {
+    body {
+        padding: 18px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    #message {
+        font-size: 18px;
+    }
+
+    .logo {
+        width: 125px;
+        height: 125px;
+    }
+}
+
+/* Rücksicht auf reduzierte Bewegung */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+/* =========================================
+   TATA.OS - Sprachumschaltung
+   ========================================= */
+
+   .language-switch {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 25px;
+}
+
+/* Einzelne Sprachbuttons */
+.language-switch button {
+    width: auto;
+    min-width: 75px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 12px;
+    background: #171a20;
+    border: 1px solid #ffffff20;
+    color: #a0a6b0;
+    transition: all 0.3s ease;
+}
+
+/* Aktuell ausgewählte Sprache */
+.language-switch button.active {
+    color: #ffffff;
+    border-color: #ff5268;
+    background: #ff526812;
+    box-shadow: 0 0 12px #ff526820;
+}
+
+/* Effekt beim Berühren */
+.language-switch button:hover {
+    color: #ffffff;
+    border-color: #ff5268;
+}
+
+/* Deaktivierte Buttons */
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+

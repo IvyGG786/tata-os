@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TATA.OS | Scan for a Smile</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <!-- Sprachumschaltung -->
+        <nav class="language-switch" aria-label="Language">
+            <button data-lang="hr">🇭🇷 HR</button>
+            <button data-lang="de">🇩🇪 DE</button>
+            <button data-lang="en">🇬🇧 EN</button>
+        </nav>
+
+        <!-- Unser Logo -->
+        <img src="assets/logo.png"
+             alt="TATA.OS Logo"
+             class="logo">
+
+        <!-- Dynamische Begrüßung -->
+        <h1 id="greeting">Dobro jutro, Tata!</h1>
+
+        <p class="subtitle" id="subtitle">
+            Mala doza sreće, samo za tebe.
+        </p>
+
+        <!-- Persönliche Nachricht -->
+        <section class="message-card" aria-live="polite">
+            <span id="message-number"></span>
+
+            <p id="message">
+                Loading happiness...
+            </p>
+        </section>
+
+        <!-- Neue Nachricht -->
+        <button id="next-message">
+            ♡ Another reason to smile ♡
+        </button>
+
+        <!-- Persönliche Signatur -->
+        <footer>
+            <p id="signature">
+                Designed & programmed by your daughter.
+            </p>
+
+            <p id="footer-text">
+                Lifetime license. Unlimited happiness.
+            </p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
