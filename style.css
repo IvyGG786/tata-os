@@ -261,3 +261,7 @@ button:disabled {
     cursor: not-allowed;
 }
 
+/* Nachrichtennummer ausblenden */
+#message-number {
+    display: none;
+}
